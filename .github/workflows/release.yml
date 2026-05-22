@@ -1,0 +1,29 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: pack lash
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          # Pure-source package: tar the .lake files + manifest.
+          mkdir -p stage/lash
+          cp lash.lake lake.house README.md stage/lash/
+          tar -czf "lash-${VER}.tar.gz" -C stage lash
+
+      - name: upload to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: lash-*.tar.gz
+          fail_on_unmatched_files: true

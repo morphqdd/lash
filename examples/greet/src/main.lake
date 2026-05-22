@@ -1,0 +1,29 @@
+// lash greet example — single positional + two boolean flags.
+//
+// Phase 0: builds, runs, calls stubs.  Doesn't actually parse argv
+// yet; prints the placeholder text.
+
++lash.app.{ app flag arg }
++lash.parse.{ parse_or_exit }
++lash.matches.{ flag_set value }
++std.io.{ print println print_buf }
+
+main is {
+  _ -> {
+    let cli  = app("greet" "0.1.0" "say hello to someone")
+    let cli  = flag(cli "-v" "--verbose" "extra output")
+    let cli  = flag(cli "-l" "--loud"    "shout it")
+    let cli  = arg(cli "<name>" "person to greet")
+
+    let m    = parse_or_exit(cli)
+
+    when flag_set(m "verbose") {
+      1 -> { println("[verbose] greeting...") }
+      _ -> { }
+    }
+    print("hello, ")
+    let n = value(m "name")
+    print_buf(n)
+    println("")
+  }
+}

@@ -1,0 +1,4 @@
+project "greet" "0.1.0"
+entry "src/main.lake"
+
+dep "lash" "0.1.0"

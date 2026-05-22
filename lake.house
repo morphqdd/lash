@@ -1,0 +1,2 @@
+project "lash" "0.1.0"
+entry   "lash.lake"
